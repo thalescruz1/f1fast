@@ -1,0 +1,89 @@
+.navbar {
+  background: #0d0d14;
+  border-bottom: 3px solid var(--f1-red);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  &__content {
+    display: flex;
+    align-items: center;
+    height: 64px;
+    gap: 2rem;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+  }
+
+  &__logo {
+    background: var(--f1-red);
+    color: #fff;
+    font-weight: 900;
+    font-size: 1rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    letter-spacing: 1px;
+  }
+
+  &__title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--f1-white);
+  }
+
+  &__nav {
+    display: flex;
+    gap: 1.5rem;
+    flex: 1;
+
+    a {
+      color: #ccc;
+      font-weight: 500;
+      transition: var(--transition);
+      text-decoration: none;
+
+      &:hover, &.active {
+        color: var(--f1-white);
+      }
+
+      &.active {
+        border-bottom: 2px solid var(--f1-red);
+        padding-bottom: 2px;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__balance {
+    font-weight: 700;
+    color: var(--f1-gold);
+    font-size: 0.95rem;
+  }
+
+  &__username {
+    color: #ccc;
+    font-size: 0.9rem;
+  }
+}
+
+.main-content {
+  min-height: calc(100vh - 64px - 60px);
+}
+
+.footer {
+  background: #0d0d14;
+  border-top: 1px solid var(--f1-gray);
+  padding: 1rem 0;
+  text-align: center;
+  color: #666;
+  font-size: 0.85rem;
+}

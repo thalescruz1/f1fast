@@ -1,0 +1,64 @@
+<div class="auth-page">
+  <div class="auth-card card">
+    <div class="auth-card__header">
+      <h2>Criar Conta</h2>
+      <p>Ganhe R$ 1.000 de bônus ao se cadastrar</p>
+    </div>
+
+    @if (error()) {
+      <div class="alert alert-danger">{{ error() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="username">Nome de usuário</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          placeholder="piloto_das_apostas"
+          [class.error]="form.get('username')?.invalid && form.get('username')?.touched"
+        >
+        @if (form.get('username')?.invalid && form.get('username')?.touched) {
+          <span class="error-message">Mínimo de 3 caracteres</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="seu@email.com"
+          [class.error]="form.get('email')?.invalid && form.get('email')?.touched"
+        >
+        @if (form.get('email')?.invalid && form.get('email')?.touched) {
+          <span class="error-message">E-mail inválido</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Senha</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="••••••••"
+          [class.error]="form.get('password')?.invalid && form.get('password')?.touched"
+        >
+        @if (form.get('password')?.invalid && form.get('password')?.touched) {
+          <span class="error-message">Mínimo de 6 caracteres</span>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full" [disabled]="loading()">
+        {{ loading() ? 'Criando conta...' : 'Criar Conta Grátis' }}
+      </button>
+    </form>
+
+    <p class="auth-card__footer">
+      Já tem conta? <a routerLink="/auth/login">Entrar</a>
+    </p>
+  </div>
+</div>

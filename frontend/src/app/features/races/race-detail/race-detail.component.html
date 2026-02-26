@@ -1,0 +1,100 @@
+@if (loading()) {
+  <div class="loading"><div class="loading-spinner"></div></div>
+} @else if (race()) {
+  <div class="container">
+    <div class="race-header">
+      <div class="race-header__info">
+        <span class="race-header__round">Round {{ race()!.round }} &bull; {{ race()!.season }}</span>
+        <h1>{{ race()!.name }}</h1>
+        <p>{{ race()!.circuit }} &bull; {{ race()!.country }}</p>
+        <div class="race-header__dates">
+          <span>Corrida: {{ race()!.raceDate | date:'dd/MM/yyyy HH:mm' }}</span>
+          <span>Prazo apostas: {{ race()!.bettingDeadline | date:'dd/MM/yyyy HH:mm' }}</span>
+        </div>
+      </div>
+      <span class="badge badge-success status-badge">{{ getStatusLabel(race()!.status) }}</span>
+    </div>
+
+    <div class="race-content">
+      <div class="drivers-section">
+        <h2>Pilotos e Odds</h2>
+        <div class="drivers-grid">
+          @for (driver of race()!.drivers; track driver.driverId) {
+            <div
+              class="driver-card"
+              [class.selected]="selectedDriver()?.driverId === driver.driverId"
+              (click)="selectDriver(driver)"
+            >
+              @if (driver.photoUrl) {
+                <img [src]="driver.photoUrl" [alt]="driver.driverName" class="driver-card__photo">
+              } @else {
+                <div class="driver-card__avatar">{{ driver.number }}</div>
+              }
+              <div class="driver-card__info">
+                <h3>{{ driver.driverName }}</h3>
+                <p>{{ driver.teamName }}</p>
+                <span class="driver-card__nationality">{{ driver.nationality }}</span>
+              </div>
+              <div class="driver-card__odds">
+                <span class="odds-value">{{ driver.odds.toFixed(2) }}</span>
+                <span class="odds-label">odds</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      @if (race()!.status === 'BettingOpen') {
+        <div class="bet-panel card">
+          <h2>Fazer Aposta</h2>
+
+          @if (betSuccess()) {
+            <div class="alert alert-success">{{ betSuccess() }}</div>
+          }
+          @if (betError()) {
+            <div class="alert alert-danger">{{ betError() }}</div>
+          }
+
+          @if (selectedDriver()) {
+            <div class="selected-driver">
+              <span>Piloto selecionado:</span>
+              <strong>{{ selectedDriver()!.driverName }}</strong>
+              <span class="odds-chip">{{ selectedDriver()!.odds.toFixed(2) }}x</span>
+            </div>
+          } @else {
+            <p class="select-hint">Selecione um piloto ao lado para apostar</p>
+          }
+
+          <div class="form-group">
+            <label>Tipo de Aposta</label>
+            <select [(ngModel)]="betType">
+              @for (type of betTypes; track type.value) {
+                <option [value]="type.value">{{ type.label }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Valor (R$)</label>
+            <input type="number" [(ngModel)]="betAmount" min="1" step="1">
+          </div>
+
+          @if (selectedDriver() && betAmount > 0) {
+            <div class="payout-preview">
+              <span>Retorno potencial:</span>
+              <strong>{{ potentialPayout | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+            </div>
+          }
+
+          <button
+            class="btn btn-primary btn-full"
+            [disabled]="!selectedDriver() || placingBet() || betAmount <= 0"
+            (click)="placeBet()"
+          >
+            {{ placingBet() ? 'Apostando...' : (isLoggedIn() ? 'Confirmar Aposta' : 'Entrar para Apostar') }}
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+}

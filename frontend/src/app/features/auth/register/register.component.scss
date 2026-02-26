@@ -1,0 +1,52 @@
+@use '../../auth/login/login.component' as login;
+
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 2rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+
+  &__header {
+    text-align: center;
+    margin-bottom: 2rem;
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    p {
+      color: var(--f1-gold);
+      margin-top: 0.3rem;
+      font-weight: 500;
+    }
+  }
+
+  &__footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #aaa;
+    font-size: 0.9rem;
+  }
+}
+
+.btn-full { width: 100%; justify-content: center; }
+
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: var(--border-radius);
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+
+  &-danger {
+    background: rgba(255, 68, 68, 0.15);
+    border: 1px solid var(--danger);
+    color: #ff8080;
+  }
+}

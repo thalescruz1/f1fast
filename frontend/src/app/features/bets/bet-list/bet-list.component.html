@@ -1,0 +1,59 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Minhas <span>Apostas</span></h1>
+  </div>
+
+  @if (summary()) {
+    <div class="summary-grid">
+      <div class="summary-card">
+        <span class="summary-card__value">{{ summary()!.totalBets }}</span>
+        <span class="summary-card__label">Total de Apostas</span>
+      </div>
+      <div class="summary-card summary-card--success">
+        <span class="summary-card__value">{{ summary()!.wonBets }}</span>
+        <span class="summary-card__label">Ganhas</span>
+      </div>
+      <div class="summary-card summary-card--danger">
+        <span class="summary-card__value">{{ summary()!.lostBets }}</span>
+        <span class="summary-card__label">Perdidas</span>
+      </div>
+      <div class="summary-card" [class.summary-card--success]="summary()!.netProfit > 0" [class.summary-card--danger]="summary()!.netProfit < 0">
+        <span class="summary-card__value">{{ summary()!.netProfit | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
+        <span class="summary-card__label">Lucro Líquido</span>
+      </div>
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="loading"><div class="loading-spinner"></div></div>
+  } @else if (bets().length === 0) {
+    <div class="empty-state">
+      <p>Você ainda não fez nenhuma aposta.</p>
+    </div>
+  } @else {
+    <div class="bets-list">
+      @for (bet of bets(); track bet.id) {
+        <div class="bet-item">
+          <div class="bet-item__race">
+            <span class="bet-item__race-name">{{ bet.raceName }}</span>
+            <span class="badge {{ getStatusClass(bet.status) }}">{{ getStatusLabel(bet.status) }}</span>
+          </div>
+          <div class="bet-item__details">
+            <div class="bet-item__driver">
+              <strong>{{ bet.driverName }}</strong>
+              <span class="bet-type">{{ getBetTypeLabel(bet.type) }}</span>
+            </div>
+            <div class="bet-item__values">
+              <span>Aposta: <strong>{{ bet.amount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong></span>
+              <span>Odds: <strong>{{ bet.odds.toFixed(2) }}x</strong></span>
+              <span>Retorno: <strong [class.won]="bet.status === 'Won'">{{ bet.potentialPayout | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong></span>
+            </div>
+          </div>
+          <div class="bet-item__date">
+            {{ bet.placedAt | date:'dd/MM/yyyy HH:mm' }}
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

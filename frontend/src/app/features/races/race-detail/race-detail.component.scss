@@ -1,0 +1,196 @@
+.race-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 2rem 0 1.5rem;
+  border-bottom: 1px solid var(--f1-gray);
+  margin-bottom: 2rem;
+
+  &__round {
+    font-size: 0.85rem;
+    color: var(--f1-red);
+    font-weight: 600;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  h1 { font-size: 2rem; font-weight: 800; }
+  p { color: #aaa; margin: 0.3rem 0 1rem; }
+
+  &__dates {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.875rem;
+    color: #888;
+  }
+}
+
+.status-badge { font-size: 0.85rem; }
+
+.race-content {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 2rem;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.drivers-section {
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+}
+
+.drivers-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.driver-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--f1-gray);
+  border-radius: var(--border-radius);
+  padding: 1rem 1.25rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+
+  &:hover { border-color: #555; }
+
+  &.selected {
+    border-color: var(--f1-red);
+    background: rgba(225, 6, 0, 0.1);
+  }
+
+  &__photo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--f1-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  &__info {
+    flex: 1;
+
+    h3 { font-weight: 600; font-size: 1rem; }
+    p { color: #aaa; font-size: 0.85rem; }
+  }
+
+  &__nationality { font-size: 0.75rem; color: #888; }
+
+  &__odds {
+    text-align: right;
+  }
+}
+
+.odds-value {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--f1-gold);
+}
+
+.odds-label {
+  font-size: 0.7rem;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.bet-panel {
+  position: sticky;
+  top: 80px;
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+  }
+}
+
+.selected-driver {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(225, 6, 0, 0.1);
+  border: 1px solid var(--f1-red);
+  border-radius: var(--border-radius);
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.odds-chip {
+  background: var(--f1-gold);
+  color: #000;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.select-hint {
+  color: #888;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px dashed #555;
+  border-radius: var(--border-radius);
+}
+
+.payout-preview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: rgba(0, 200, 81, 0.1);
+  border-radius: var(--border-radius);
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+
+  strong { color: var(--success); font-size: 1.1rem; }
+}
+
+.btn-full { width: 100%; justify-content: center; }
+
+.alert {
+  padding: 0.75rem;
+  border-radius: var(--border-radius);
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+
+  &-success {
+    background: rgba(0, 200, 81, 0.15);
+    border: 1px solid var(--success);
+    color: #80e09a;
+  }
+
+  &-danger {
+    background: rgba(255, 68, 68, 0.15);
+    border: 1px solid var(--danger);
+    color: #ff8080;
+  }
+}

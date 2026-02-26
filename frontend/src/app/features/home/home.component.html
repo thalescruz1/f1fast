@@ -1,0 +1,63 @@
+<section class="hero">
+  <div class="container">
+    <div class="hero__content">
+      <h1 class="hero__title">Aposte nas <span>Corridas de F1</span></h1>
+      <p class="hero__subtitle">
+        Escolha seu piloto favorito, analise as odds e vença com seu conhecimento da Fórmula 1.
+      </p>
+      <div class="hero__actions">
+        <a routerLink="/races" class="btn btn-primary">Ver Corridas</a>
+        <a routerLink="/auth/register" class="btn btn-outline">Criar Conta</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <div class="features__grid">
+      <div class="feature-card">
+        <div class="feature-card__icon">🏁</div>
+        <h3>Corridas ao Vivo</h3>
+        <p>Acompanhe todas as corridas do calendário de F1 com odds atualizadas em tempo real.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon">📊</div>
+        <h3>Estatísticas</h3>
+        <p>Analise o desempenho dos pilotos e times para fazer apostas mais inteligentes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon">💰</div>
+        <h3>Pagamento Rápido</h3>
+        <p>Ganhos creditados automaticamente após o resultado oficial da corrida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+@if (!loading() && upcomingRaces().length > 0) {
+  <section class="upcoming-races">
+    <div class="container">
+      <h2>Apostas Abertas</h2>
+      <div class="races-grid">
+        @for (race of upcomingRaces(); track race.id) {
+          <a [routerLink]="['/races', race.id]" class="race-card">
+            @if (race.flagUrl) {
+              <img [src]="race.flagUrl" [alt]="race.country" class="race-card__flag">
+            }
+            <div class="race-card__info">
+              <span class="race-card__round">Round {{ race.round }}</span>
+              <h3>{{ race.name }}</h3>
+              <p>{{ race.circuit }}</p>
+              <span class="race-card__date">{{ race.raceDate | date:'dd/MM/yyyy' }}</span>
+            </div>
+            <span class="badge badge-success">Apostas Abertas</span>
+          </a>
+        }
+      </div>
+      <div class="upcoming-races__footer">
+        <a routerLink="/races" class="btn btn-outline">Ver Todas as Corridas</a>
+      </div>
+    </div>
+  </section>
+}

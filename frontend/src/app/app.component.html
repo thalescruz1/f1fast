@@ -1,0 +1,38 @@
+<header class="navbar">
+  <div class="container navbar__content">
+    <a routerLink="/" class="navbar__brand">
+      <span class="navbar__logo">F1</span>
+      <span class="navbar__title">Betting</span>
+    </a>
+
+    <nav class="navbar__nav">
+      <a routerLink="/races" routerLinkActive="active">Corridas</a>
+      @if (isLoggedIn()) {
+        <a routerLink="/bets" routerLinkActive="active">Minhas Apostas</a>
+      }
+    </nav>
+
+    <div class="navbar__actions">
+      @if (isLoggedIn()) {
+        <span class="navbar__balance">
+          {{ currentUser()?.balance | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+        </span>
+        <span class="navbar__username">{{ currentUser()?.username }}</span>
+        <button class="btn btn-outline" (click)="logout()">Sair</button>
+      } @else {
+        <a routerLink="/auth/login" class="btn btn-outline">Entrar</a>
+        <a routerLink="/auth/register" class="btn btn-primary">Cadastrar</a>
+      }
+    </div>
+  </div>
+</header>
+
+<main class="main-content">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; 2026 F1 Betting. Jogue com responsabilidade. +18</p>
+  </div>
+</footer>

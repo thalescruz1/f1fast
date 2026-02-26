@@ -1,0 +1,18 @@
+# .NET
+**/bin/
+**/obj/
+*.user
+.vs/
+appsettings.Production.json
+
+# Angular
+node_modules/
+dist/
+.angular/
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.swp

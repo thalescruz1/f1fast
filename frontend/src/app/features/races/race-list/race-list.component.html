@@ -1,0 +1,45 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Calendário de <span>Corridas</span></h1>
+    <p>Acompanhe todas as corridas da temporada e faça suas apostas</p>
+  </div>
+
+  <div class="filters">
+    @for (option of statusOptions; track option.label) {
+      <button
+        class="filter-btn"
+        [class.active]="selectedStatus() === option.value"
+        (click)="setStatus(option.value)"
+      >
+        {{ option.label }}
+      </button>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="loading"><div class="loading-spinner"></div></div>
+  } @else if (races().length === 0) {
+    <div class="empty-state">
+      <p>Nenhuma corrida encontrada.</p>
+    </div>
+  } @else {
+    <div class="races-list">
+      @for (race of races(); track race.id) {
+        <a [routerLink]="['/races', race.id]" class="race-item">
+          <div class="race-item__round">R{{ race.round }}</div>
+          <div class="race-item__info">
+            <h3>{{ race.name }}</h3>
+            <p>{{ race.circuit }} &bull; {{ race.country }}</p>
+          </div>
+          <div class="race-item__meta">
+            <span>{{ race.raceDate | date:'dd MMM yyyy':'':'pt-BR' }}</span>
+            <span class="badge {{ getStatusClass(race.status) }}">
+              {{ getStatusLabel(race.status) }}
+            </span>
+          </div>
+          <div class="race-item__arrow">›</div>
+        </a>
+      }
+    </div>
+  }
+</div>
